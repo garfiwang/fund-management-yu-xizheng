@@ -533,9 +533,9 @@ function renderManagerRadar() {
   const radarDirective = document.getElementById("radarDirective");
   if (radarDirective) {
     if (signal === "RED") {
-      radarDirective.innerHTML = `<span style="color: #f87171;">全面進防空洞 · 鎖死本金殘值</span>`;
+      radarDirective.innerHTML = `<span style="color: #f87171;">全面進防空洞 · 轉 BNTFH004</span>`;
     } else if (signal === "ORANGE") {
-      radarDirective.innerHTML = `<span style="color: #fdba74;">台股50 100% 轉貨幣市場基金</span>`;
+      radarDirective.innerHTML = `<span style="color: #fdba74;">台股50 轉 BNTFH004 · 凍結至 4/13</span>`;
     } else if (signal === "YELLOW") {
       radarDirective.innerHTML = `<span style="color: #fbbf24;">高頻防禦監控 · 保護高息本金</span>`;
     } else {
