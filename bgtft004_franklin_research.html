@@ -81,20 +81,20 @@
           <span class="stat-item-value">70,944.6809 單位 (零侵蝕)</span>
         </div>
         <div class="stat-item">
-          <span class="stat-item-label">買入平均成本 (10/27)</span>
-          <span class="stat-item-value">NT$ 8.4600</span>
+          <span class="stat-item-label">買入平均成本 (含息)</span>
+          <span class="stat-item-value">NT$ 8.4600 (8.3210)</span>
         </div>
         <div class="stat-item">
-          <span class="stat-item-label">最新官方淨值 (11/12)</span>
-          <span class="stat-item-value" style="color: var(--color-purple);">NT$ 8.1458</span>
+          <span class="stat-item-label">最新官方淨值 (12/22)</span>
+          <span class="stat-item-value" style="color: var(--color-rose);">NT$ 7.6500</span>
         </div>
         <div class="stat-item">
           <span class="stat-item-label">目前帳戶現值</span>
-          <span class="stat-item-value">NT$ 577,904</span>
+          <span class="stat-item-value">NT$ 542,727 (權重 29.49%)</span>
         </div>
         <div class="stat-item">
-          <span class="stat-item-label">首期月配息 (已入帳)</span>
-          <span class="stat-item-value text-purple">約 NT$ 2,693 (現金)</span>
+          <span class="stat-item-label">參考報酬率 (含息)</span>
+          <span class="stat-item-value text-rose">-9.5745% (-8.0639%)</span>
         </div>
       </div>
     </div>
@@ -107,9 +107,9 @@
         <div class="card-header-flex">
           <div class="card-title">
             <i class="fa-solid fa-chart-line"></i>
-            <span>單位淨值走勢歷程 (2026/10)</span>
+            <span>官方截圖淨值歷程 (2026/10–12)</span>
           </div>
-          <span class="badge badge-purple">評價穩健平滑</span>
+          <span class="badge badge-rose">不含息 -9.57% · 需重點追蹤</span>
         </div>
         <div class="chart-wrapper">
           <canvas id="franklinNavChart"></canvas>
@@ -195,18 +195,18 @@
       new Chart(ctx, {
         type: 'line',
         data: {
-          labels: ['10/01', '10/15', '10/27 (買入)', '11/03', '11/06 (除息)', '11/12 (最新)'],
+          labels: ['10/27 (買入)', '12/22 (最新)'],
           datasets: [{
             label: '官方單位淨值 (TWD)',
-            data: [8.42, 8.45, 8.4600, 8.44, 8.22, 8.1458],
+            data: [8.4600, 7.6500],
             borderColor: '#7c3aed',
             backgroundColor: 'rgba(124, 58, 237, 0.08)',
             borderWidth: 2.5,
             fill: true,
-            tension: 0.25,
+            tension: 0.2,
             pointBackgroundColor: '#7c3aed',
-            pointRadius: 4,
-            pointHoverRadius: 6
+            pointRadius: 5,
+            pointHoverRadius: 7
           }]
         },
         options: {
@@ -214,8 +214,8 @@
           maintainAspectRatio: false,
           scales: {
             y: {
-              min: 8.35,
-              max: 8.52,
+              min: 7.45,
+              max: 8.65,
               grid: { color: '#f1f5f9' },
               ticks: {
                 callback: val => 'NT$ ' + val.toFixed(2),

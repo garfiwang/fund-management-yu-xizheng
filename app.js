@@ -3,7 +3,7 @@
  * 具備本地 file:// 離線保底與 http:// 動態 fetch 雙軌容錯機制
  */
 
-// 官方真實數據（離線與直接開啟 file:// 之安全保底）
+// 官方真實數據（離線與直接開啟 file:// 之安全保底，基準日 2026/12/24）
 const DEFAULT_ACCOUNT_DATA = {
   client: {
     code: "YU",
@@ -15,28 +15,32 @@ const DEFAULT_ACCOUNT_DATA = {
     effectiveDate: "2026/10/01",
     underwritingDate: "2026/10/13",
     firstInvestmentDate: "2026/10/27",
-    lastEvaluationDate: "2026/11/12"
+    lastEvaluationDate: "2026/12/24"
   },
   financials: {
     basicSumAssured: 2800000,
-    lifeDeathBenefit: 2791307,
+    lifeDeathBenefit: 2773108,
     singlePremium: 2000000,
     accumulatedPremiumPaid: 2000000,
-    currentAccountValue: 1926349,
-    netInvestmentCost: 1999641,
-    totalFeesPaid: 9449,
-    insuranceFeesDeducted: 8449,
+    currentAccountValue: 1840264,
+    netInvestmentCost: 1986690,
+    initialNetInvestmentCost: 1999641,
+    totalFeesPaid: 13475,
+    insuranceFeesDeducted: 12475,
+    latestMonthlyFee: 4026,
+    avgMonthlyFee: 4158,
     subscriptionFeesPaid: 1000,
-    totalUnrealizedGain: -73292,
-    totalRoi: -3.665,
-    accountNetGrowth: -73651,
-    accountNetGrowthRate: -3.683,
-    totalClientEquity: 1935042,
-    totalReturnWithCash: -64958,
-    totalReturnRateWithCash: -3.248,
-    accumulatedDividendsCash: 8693,
-    estimatedMonthlyDividendMin: 8500,
-    estimatedMonthlyDividendMax: 11000,
+    totalUnrealizedGain: -146426,
+    totalRoi: -7.370,
+    accountNetGrowth: -159736,
+    accountNetGrowthRate: -7.987,
+    totalClientEquity: 1867156,
+    totalReturnWithCash: -132844,
+    totalReturnRateWithCash: -6.642,
+    accumulatedWithdrawal: 0,
+    annualWithdrawCount: 0,
+    annualSwitchCount: 0,
+    accumulatedDividendsCash: 26892,
     loanPrincipal: 0,
     loanInterest: 0,
     loanRate: 4.3,
@@ -46,12 +50,13 @@ const DEFAULT_ACCOUNT_DATA = {
     managerTitle: "YU 專屬基金經理人",
     experienceSince: 1978,
     coreCreed: "行情不可預測，但應變必須預先鎖死。事前把所有可能情境的觸發點、數字、門檻與轉換標的全部編制成作戰手冊。",
-    currentSignal: "YELLOW",
-    currentSignalName: "一級警戒 / 戰術減震模式",
+    currentSignal: "ORANGE",
+    currentSignalName: "二級防禦 / 減震鎖本模式",
     moatWaterLevel: {
-      currentValue: 192635,
-      actualFeesDeducted: 8449,
-      estimatedSurvivalMonths: 963
+      currentValue: 151625,
+      latestMonthlyFee: 4026,
+      actualFeesDeducted: 12475,
+      estimatedSurvivalMonths: 37
     }
   },
   holdings: [
@@ -61,16 +66,20 @@ const DEFAULT_ACCOUNT_DATA = {
       shortName: "台股50精選",
       priority: 1,
       allocationRatio: 0.10,
-      units: 3121.6172,
+      currentWeight: 8.24,
+      units: 3019.96337,
       buyNav: 61.6280,
-      buyAmount: 199065,
+      buyNavIncDiv: 61.6280,
+      buyAmount: 186114,
+      initialBuyAmount: 199065,
       fee: 1000,
-      insuranceFeeDeducted: 8449,
-      latestNav: 61.7100,
-      navDate: "2026/11/12",
-      currentValue: 192635,
-      unrealizedGain: -6430,
-      roi: -3.230,
+      insuranceFeeDeducted: 12475,
+      latestNav: 50.2077,
+      navDate: "2026/12/23",
+      currentValue: 151625,
+      unrealizedGain: -34489,
+      roi: -18.531,
+      roiIncDiv: -18.531,
       dividendType: "成長累積型",
       dividendMethod: "不配息（資本增值）",
       researchPage: "tctpl003_tw50_research.html",
@@ -83,16 +92,19 @@ const DEFAULT_ACCOUNT_DATA = {
       shortName: "安聯收益成長",
       priority: 2,
       allocationRatio: 0.30,
+      currentWeight: 31.14,
       units: 73373.105134,
       buyNav: 8.1800,
+      buyNavIncDiv: 8.0526,
       buyAmount: 600192,
+      initialBuyAmount: 600192,
       fee: 0,
-      cashDividendPaid: 3200,
-      latestNav: 7.8762,
-      navDate: "2026/11/12",
-      currentValue: 577905,
-      unrealizedGain: -22287,
-      roi: -3.713,
+      latestNav: 7.8100,
+      navDate: "2026/12/22",
+      currentValue: 573044,
+      unrealizedGain: -27148,
+      roi: -4.5232,
+      roiIncDiv: -3.0127,
       dividendType: "月配息",
       dividendMethod: "配現金 (匯出銀行)",
       researchPage: "bgtal009_allianz_research.html",
@@ -105,16 +117,19 @@ const DEFAULT_ACCOUNT_DATA = {
       shortName: "聯博多元資產",
       priority: 3,
       allocationRatio: 0.30,
-      units: 94221.664050,
+      currentWeight: 31.13,
+      units: 94221.66405,
       buyNav: 6.3700,
+      buyNavIncDiv: 6.2831,
       buyAmount: 600192,
+      initialBuyAmount: 600192,
       fee: 0,
-      cashDividendPaid: 2800,
-      latestNav: 6.1335,
-      navDate: "2026/11/12",
-      currentValue: 577905,
-      unrealizedGain: -22287,
-      roi: -3.713,
+      latestNav: 6.0800,
+      navDate: "2026/12/22",
+      currentValue: 572868,
+      unrealizedGain: -27324,
+      roi: -4.5526,
+      roiIncDiv: -3.2325,
       dividendType: "月配息",
       dividendMethod: "配現金 (匯出銀行)",
       researchPage: "bgtab005_alliancebernstein_research.html",
@@ -127,16 +142,19 @@ const DEFAULT_ACCOUNT_DATA = {
       shortName: "富蘭克林華美多重資產",
       priority: 4,
       allocationRatio: 0.30,
+      currentWeight: 29.49,
       units: 70944.680851,
       buyNav: 8.4600,
+      buyNavIncDiv: 8.3210,
       buyAmount: 600192,
+      initialBuyAmount: 600192,
       fee: 0,
-      cashDividendPaid: 2693,
-      latestNav: 8.1458,
-      navDate: "2026/11/12",
-      currentValue: 577904,
-      unrealizedGain: -22288,
-      roi: -3.713,
+      latestNav: 7.6500,
+      navDate: "2026/12/22",
+      currentValue: 542727,
+      unrealizedGain: -57465,
+      roi: -9.5745,
+      roiIncDiv: -8.0639,
       dividendType: "月配息",
       dividendMethod: "配現金 (匯出銀行)",
       researchPage: "bgtft004_franklin_research.html",
@@ -313,8 +331,8 @@ const DEFAULT_TRANSACTIONS = [
     status: "已扣款完成"
   },
   {
-    id: "TX-20261106-DIV01",
-    date: "2026/11/06",
+    id: "TX-20261112-DIV01",
+    date: "2026/11/12",
     type: "現金配息",
     category: "dividend",
     targetCode: "ALL3",
@@ -324,7 +342,67 @@ const DEFAULT_TRANSACTIONS = [
     units: 0,
     price: 0,
     exchangeRate: 1,
-    summary: "首期收益分配提減撥回(現金)款項",
+    summary: "截至 11/12 官方累積收益分配及提減撥回(現金)",
+    status: "已匯入客戶銀行帳戶"
+  },
+  {
+    id: "TX-20261202-FEE1",
+    date: "2026/12/02",
+    type: "保費/費用扣除",
+    category: "fee",
+    targetCode: "TCTPL003",
+    targetName: "台灣股市50精選(3) (扣費順位 1 扣除)",
+    amount: 100,
+    fee: 100,
+    units: 0,
+    price: 0,
+    exchangeRate: 1,
+    summary: "保單管理費/保單管理費之行政管理費",
+    status: "已扣款完成"
+  },
+  {
+    id: "TX-20261202-FEE2",
+    date: "2026/12/02",
+    type: "保費/費用扣除",
+    category: "fee",
+    targetCode: "TCTPL003",
+    targetName: "台灣股市50精選(3) (扣費順位 1 扣除)",
+    amount: 3742,
+    fee: 3742,
+    units: 0,
+    price: 0,
+    exchangeRate: 1,
+    summary: "標的維護費/保單管理費/保單管理費之帳戶管理費",
+    status: "已扣款完成"
+  },
+  {
+    id: "TX-20261202-FEE3",
+    date: "2026/12/02",
+    type: "保費/費用扣除",
+    category: "fee",
+    targetCode: "TCTPL003",
+    targetName: "台灣股市50精選(3) (扣費順位 1 扣除)",
+    amount: 184,
+    fee: 184,
+    units: 0,
+    price: 0,
+    exchangeRate: 1,
+    summary: "保險成本",
+    status: "已扣款完成"
+  },
+  {
+    id: "TX-20261224-DIV02",
+    date: "2026/12/24",
+    type: "現金配息",
+    category: "dividend",
+    targetCode: "ALL3",
+    targetName: "三大旗艦多重資產基金 (安聯+聯博+富蘭克林華美)",
+    amount: 18199,
+    fee: 0,
+    units: 0,
+    price: 0,
+    exchangeRate: 1,
+    summary: "11/13–12/24 新增收益分配及提減撥回(現金)差額（累計達 NT$ 26,892）",
     status: "已匯入客戶銀行帳戶"
   }
 ];
@@ -337,7 +415,9 @@ let performanceChartInstance = null;
 // 工具函數：金額格式化
 function formatCurrency(num) {
   if (num === null || num === undefined) return "NT$ 0";
-  return "NT$ " + Math.round(num).toLocaleString('en-US');
+  const rounded = Math.round(num);
+  const absFormatted = Math.abs(rounded).toLocaleString('en-US');
+  return rounded < 0 ? `-NT$ ${absFormatted}` : `NT$ ${absFormatted}`;
 }
 
 function formatNumber(num, decimals = 4) {
@@ -346,6 +426,14 @@ function formatNumber(num, decimals = 4) {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals
   });
+}
+
+// 動態判定警戒燈號（雙重條件：總市值 OR 台股50淨值）
+function evaluateSignal(currentNav, tw50Nav) {
+  if (currentNav < 1800000) return "RED";
+  if (currentNav < 1880000 || (tw50Nav !== null && tw50Nav < 53.38)) return "ORANGE";
+  if (currentNav < 1940000 || (tw50Nav !== null && tw50Nav < 56.52)) return "YELLOW";
+  return "GREEN";
 }
 
 // 初始化應用程式
@@ -382,54 +470,76 @@ function renderManagerRadar() {
   const f = globalAccountData.financials;
   if (!f) return;
 
-  const currentNav = f.currentAccountValue || 1926349;
-  const yellowBuffer = currentNav - 1940000;
+  const currentNav = f.currentAccountValue;
   const orangeBuffer = currentNav - 1880000;
   const redBuffer = currentNav - 1800000;
 
   const tw50 = (globalAccountData.holdings || []).find(h => h.code === "TCTPL003");
-  const tw50Val = tw50 ? tw50.currentValue : 192635;
+  const tw50Val = tw50 ? tw50.currentValue : 0;
+  const tw50Nav = tw50 ? tw50.latestNav : null;
+  const feesDeducted = f.insuranceFeesDeducted || 0;
+  const signal = evaluateSignal(currentNav, tw50Nav);
+
+  const lastUpdatedEl = document.getElementById("lastUpdatedText");
+  if (lastUpdatedEl && globalAccountData.client?.lastEvaluationDate) {
+    lastUpdatedEl.textContent = `評價基準日: ${globalAccountData.client.lastEvaluationDate}`;
+  }
 
   const radarSignalPill = document.getElementById("radarSignalPill");
   if (radarSignalPill) {
-    if (currentNav < 1940000 && currentNav >= 1880000) {
-      radarSignalPill.className = "radar-signal-pill pill-yellow";
-      radarSignalPill.innerHTML = `<span class="radar-pulse-dot" style="background: #d97706; box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);"></span><span>🟡 黃燈 · 一級警戒 / 戰術減震模式</span>`;
-    } else if (currentNav < 1880000 && currentNav >= 1800000) {
-      radarSignalPill.className = "radar-signal-pill pill-orange";
-      radarSignalPill.innerHTML = `<span class="radar-pulse-dot" style="background: #ea580c; box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25);"></span><span>🟠 橘燈 · 二級防禦 / 減震鎖本模式</span>`;
-    } else if (currentNav < 1800000) {
+    if (signal === "RED") {
       radarSignalPill.className = "radar-signal-pill pill-red";
-      radarSignalPill.innerHTML = `<span class="radar-pulse-dot" style="background: #dc2626; box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);"></span><span>🔴 紅燈 · 三級極限 / 防空洞模式</span>`;
+      radarSignalPill.innerHTML = `<span class="radar-pulse-dot" style="background: #ef4444;"></span><span>🔴 紅燈 · 三級極限 / 防空洞模式</span>`;
+    } else if (signal === "ORANGE") {
+      radarSignalPill.className = "radar-signal-pill pill-orange";
+      radarSignalPill.innerHTML = `<span class="radar-pulse-dot" style="background: #f97316;"></span><span>🟠 橘燈 · 二級防禦 / 減震鎖本模式</span>`;
+    } else if (signal === "YELLOW") {
+      radarSignalPill.className = "radar-signal-pill pill-yellow";
+      radarSignalPill.innerHTML = `<span class="radar-pulse-dot" style="background: #f59e0b;"></span><span>🟡 黃燈 · 一級警戒 / 戰術減震模式</span>`;
     } else {
       radarSignalPill.className = "radar-signal-pill";
       radarSignalPill.innerHTML = `<span class="radar-pulse-dot"></span><span>🟢 綠燈 · 常態巡航模式 (健康運作中)</span>`;
     }
   }
 
-  const radarYellowEl = document.getElementById("radarYellowBuffer");
-  if (radarYellowEl) {
-    if (yellowBuffer < 0) {
-      radarYellowEl.innerHTML = `<span style="color: #d97706;">已觸發一級警戒 (${formatCurrency(yellowBuffer)})</span>`;
+  const radarOrangeEl = document.getElementById("radarOrangeBuffer");
+  if (radarOrangeEl) {
+    if (orangeBuffer < 0) {
+      radarOrangeEl.innerHTML = `<span style="color: #fb923c;">已雙重觸發 (${formatCurrency(orangeBuffer)})</span>`;
     } else {
-      radarYellowEl.textContent = `+${formatCurrency(yellowBuffer)} (+${((yellowBuffer / currentNav) * 100).toFixed(2)}%)`;
+      radarOrangeEl.textContent = `+${formatCurrency(orangeBuffer)} (+${((orangeBuffer / currentNav) * 100).toFixed(2)}%)`;
     }
   }
 
   const radarRedEl = document.getElementById("radarRedBuffer");
   if (radarRedEl) {
-    radarRedEl.textContent = `+${formatCurrency(redBuffer)} (+${((redBuffer / currentNav) * 100).toFixed(2)}%)`;
+    const redPct = ((redBuffer / currentNav) * 100).toFixed(2);
+    radarRedEl.innerHTML = redBuffer < 0
+      ? `<span style="color: #f87171;">已觸發終極紅線 (${formatCurrency(redBuffer)})</span>`
+      : `<span style="color: #fca5a5;">+${formatCurrency(redBuffer)} (+${redPct}%)</span>`;
   }
 
   const radarMoatEl = document.getElementById("radarMoatLevel");
   if (radarMoatEl) {
-    radarMoatEl.textContent = `${formatCurrency(tw50Val)} (已扣繳 NT$ 8,449 費用)`;
+    const survivalMonths = f.latestMonthlyFee ? Math.floor(tw50Val / f.latestMonthlyFee) : 0;
+    radarMoatEl.textContent = `${formatCurrency(tw50Val)} (約支應 ${survivalMonths} 個月)`;
+  }
+
+  const radarMoatSubEl = document.getElementById("radarMoatSub");
+  if (radarMoatSubEl) {
+    radarMoatSubEl.textContent = `已扣繳 ${formatCurrency(feesDeducted)} · 高息單位數 100% 完整`;
   }
 
   const radarDirective = document.getElementById("radarDirective");
   if (radarDirective) {
-    if (currentNav < 1940000) {
+    if (signal === "RED") {
+      radarDirective.innerHTML = `<span style="color: #f87171;">全面進防空洞 · 鎖死本金殘值</span>`;
+    } else if (signal === "ORANGE") {
+      radarDirective.innerHTML = `<span style="color: #fdba74;">台股50 100% 轉貨幣市場基金</span>`;
+    } else if (signal === "YELLOW") {
       radarDirective.innerHTML = `<span style="color: #fbbf24;">高頻防禦監控 · 保護高息本金</span>`;
+    } else {
+      radarDirective.innerHTML = `<span style="color: #34d399;">維持配置 · 正常領息巡航</span>`;
     }
   }
 }
@@ -439,45 +549,54 @@ function renderWarRoom() {
   const f = globalAccountData.financials;
   if (!f) return;
 
-  const currentNav = f.currentAccountValue || 1926349;
-  const yellowBuffer = currentNav - 1940000;
+  const currentNav = f.currentAccountValue;
   const orangeBuffer = currentNav - 1880000;
   const redBuffer = currentNav - 1800000;
 
   const tw50 = (globalAccountData.holdings || []).find(h => h.code === "TCTPL003");
-  const tw50Val = tw50 ? tw50.currentValue : 192635;
-  const tw50Units = tw50 ? tw50.units : 3121.6172;
+  const tw50Val = tw50 ? tw50.currentValue : 0;
+  const tw50Units = tw50 ? tw50.units : 0;
+  const feesDeducted = f.insuranceFeesDeducted || 0;
+  const feeTxCount = globalTransactions.filter(tx => tx.category === "fee").length;
+  const latestFee = f.latestMonthlyFee || 4026;
+  const survivalMonths = Math.floor(tw50Val / latestFee);
 
   const warroomTotalEl = document.getElementById("warroomTotalValuation");
   if (warroomTotalEl) warroomTotalEl.textContent = formatCurrency(currentNav);
 
-  const warroomYellowEl = document.getElementById("warroomYellowBuffer");
-  if (warroomYellowEl) {
-    if (yellowBuffer < 0) {
-      warroomYellowEl.textContent = `已觸發一級警戒 (${formatCurrency(yellowBuffer)})`;
-    } else {
-      warroomYellowEl.textContent = `+${formatCurrency(yellowBuffer)} (+${((yellowBuffer / currentNav) * 100).toFixed(2)}%)`;
-    }
+  const warroomTotalSubEl = document.getElementById("warroomTotalSub");
+  if (warroomTotalSubEl) {
+    warroomTotalSubEl.textContent = `原始本金 ${formatCurrency(f.singlePremium)} (帳面變動 ${formatCurrency(f.accountNetGrowth)})`;
   }
 
   const warroomOrangeEl = document.getElementById("warroomOrangeBuffer");
-  if (warroomOrangeEl) warroomOrangeEl.textContent = `+${formatCurrency(orangeBuffer)} (+${((orangeBuffer / currentNav) * 100).toFixed(2)}%)`;
+  if (warroomOrangeEl) {
+    warroomOrangeEl.textContent = orangeBuffer < 0
+      ? `已觸發二級防禦 (${formatCurrency(orangeBuffer)})`
+      : `+${formatCurrency(orangeBuffer)} (+${((orangeBuffer / currentNav) * 100).toFixed(2)}%)`;
+  }
 
   const warroomRedEl = document.getElementById("warroomRedBuffer");
-  if (warroomRedEl) warroomRedEl.textContent = `+${formatCurrency(redBuffer)} (+${((redBuffer / currentNav) * 100).toFixed(2)}%)`;
+  if (warroomRedEl) {
+    warroomRedEl.textContent = redBuffer < 0
+      ? `已觸發紅線 (${formatCurrency(redBuffer)})`
+      : `+${formatCurrency(redBuffer)} (+${((redBuffer / currentNav) * 100).toFixed(2)}%)`;
+  }
 
   const warroomMoatValEl = document.getElementById("warroomMoatVal");
   if (warroomMoatValEl) warroomMoatValEl.textContent = formatCurrency(tw50Val);
 
   const warroomMoatUnitsEl = document.getElementById("warroomMoatUnits");
-  if (warroomMoatUnitsEl) warroomMoatUnitsEl.textContent = `${formatNumber(tw50Units, 4)} 單位 (已扣除 NT$ 8,449 費用)`;
+  if (warroomMoatUnitsEl) {
+    warroomMoatUnitsEl.textContent = `${formatNumber(tw50Units, 4)} 單位 · 已扣 ${formatCurrency(feesDeducted)} (${feeTxCount}筆) · 約支應 ${survivalMonths} 個月`;
+  }
 }
 
 // 渲染 KPI 指標卡片
 function renderKPIs() {
   const f = globalAccountData.financials;
   if (!f) return;
-  
+
   // 1. 保單帳戶總價值
   const totalValEl = document.getElementById("totalValuation");
   if (totalValEl) totalValEl.textContent = formatCurrency(f.currentAccountValue);
@@ -496,41 +615,42 @@ function renderKPIs() {
 
   const dividendDescEl = document.getElementById("dividendDesc");
   if (dividendDescEl) {
-    dividendDescEl.innerHTML = `<i class="fa-solid fa-check"></i> 首期配息已入帳 · 年化約 7~8% 現金流`;
+    dividendDescEl.innerHTML = `<i class="fa-solid fa-check"></i> 官方累計實領 · 較 11/12 新增 +NT$ 18,199`;
   }
 
   // 3. 保單支出費用總額
+  const feeTxCount = globalTransactions.filter(tx => tx.category === "fee").length;
   const totalDeductionsEl = document.getElementById("totalDeductions");
   if (totalDeductionsEl) {
-    totalDeductionsEl.textContent = formatCurrency(f.insuranceFeesDeducted || 8449);
+    totalDeductionsEl.textContent = formatCurrency(f.insuranceFeesDeducted);
   }
 
   const deductionDescEl = document.getElementById("deductionDesc");
   if (deductionDescEl) {
-    deductionDescEl.textContent = `累計 6 筆扣款 · 順位 1 台股50優先支應`;
+    deductionDescEl.textContent = `累計 ${feeTxCount} 筆扣款 · 12/02 扣 ${formatCurrency(f.latestMonthlyFee || 4026)}（順位 1 支應）`;
   }
 
   // 4. 含息實質總權益
   const clientEquityEl = document.getElementById("clientEquity");
   if (clientEquityEl) {
-    clientEquityEl.textContent = formatCurrency(f.totalClientEquity || 1935042);
+    clientEquityEl.textContent = formatCurrency(f.totalClientEquity);
   }
 
   const equityDescEl = document.getElementById("equityDesc");
   if (equityDescEl) {
-    const retSign = (f.totalReturnWithCash || -64958) >= 0 ? "+" : "";
+    const retSign = f.totalReturnWithCash >= 0 ? "+" : "";
     equityDescEl.textContent = `含息損益: ${retSign}${formatCurrency(f.totalReturnWithCash)} (${retSign}${f.totalReturnRateWithCash.toFixed(2)}%)`;
   }
 
   // 5. 壽險身故保障總額
   const deathBenefitEl = document.getElementById("deathBenefit");
   if (deathBenefitEl) {
-    deathBenefitEl.textContent = formatCurrency(f.lifeDeathBenefit || 2791307);
+    deathBenefitEl.textContent = formatCurrency(f.lifeDeathBenefit);
   }
 
   const deathBenefitDescEl = document.getElementById("deathBenefitDesc");
   if (deathBenefitDescEl) {
-    deathBenefitDescEl.textContent = `基本保額 280 萬 - 已領現金 NT$ 8,693`;
+    deathBenefitDescEl.textContent = `基本保額 280 萬 - 已領現金 ${formatCurrency(f.accumulatedDividendsCash)}`;
   }
 }
 
@@ -546,8 +666,13 @@ function renderHoldingsTable() {
 
     const gainSign = h.unrealizedGain > 0 ? "+" : "";
     const gainColorClass = h.unrealizedGain > 0 ? "text-emerald" : (h.unrealizedGain < 0 ? "text-rose" : "text-secondary");
-
     const badgeClass = h.priority === 1 ? "badge-primary" : "badge-emerald";
+    const weightPct = h.currentWeight !== undefined
+      ? h.currentWeight.toFixed(2)
+      : ((h.currentValue / globalAccountData.financials.currentAccountValue) * 100).toFixed(2);
+    const incDivHtml = h.roiIncDiv !== undefined && h.roiIncDiv !== h.roi
+      ? `<div style="font-size: 11px; color: var(--text-muted);">含息: ${h.roiIncDiv.toFixed(2)}%</div>`
+      : "";
 
     tr.innerHTML = `
       <td><span class="badge ${badgeClass}">順位 ${h.priority}</span></td>
@@ -558,7 +683,10 @@ function renderHoldingsTable() {
           ${h.category} · <span style="color: var(--color-primary); font-weight: 600;">${h.dividendMethod}</span>
         </div>
       </td>
-      <td style="font-weight: 700;">${(h.allocationRatio * 100).toFixed(0)}%</td>
+      <td>
+        <div style="font-weight: 700;">${(h.allocationRatio * 100).toFixed(0)}%</div>
+        <div style="font-size: 11px; color: var(--text-muted);">目前 ${weightPct}%</div>
+      </td>
       <td>${formatNumber(h.units, 4)}</td>
       <td>NT$ ${h.buyNav.toFixed(4)}</td>
       <td>
@@ -569,6 +697,7 @@ function renderHoldingsTable() {
       <td class="${gainColorClass}" style="font-weight: 700;">
         ${gainSign}${formatCurrency(h.unrealizedGain)}
         <div style="font-size: 11px;">(${gainSign}${h.roi.toFixed(2)}%)</div>
+        ${incDivHtml}
       </td>
       <td>
         <a href="${h.researchPage}" class="table-link-btn">
@@ -589,11 +718,7 @@ function renderTransactionsTable(filter = "all") {
 
   const filtered = globalTransactions.filter(tx => {
     if (filter === "all") return true;
-    if (filter === "buy") return tx.category === "buy";
-    if (filter === "premium") return tx.category === "premium";
-    if (filter === "fee") return tx.category === "fee";
-    if (filter === "dividend") return tx.category === "dividend";
-    return true;
+    return tx.category === filter;
   });
 
   filtered.forEach(tx => {
@@ -646,7 +771,12 @@ function renderAllocationChart() {
 
   if (allocationChartInstance) allocationChartInstance.destroy();
 
-  const labels = globalAccountData.holdings.map(h => `${h.shortName} (${(h.allocationRatio * 100).toFixed(0)}%)`);
+  const labels = globalAccountData.holdings.map(h => {
+    const wt = h.currentWeight !== undefined
+      ? h.currentWeight.toFixed(1)
+      : ((h.currentValue / globalAccountData.financials.currentAccountValue) * 100).toFixed(1);
+    return `${h.shortName} (${wt}%)`;
+  });
   const values = globalAccountData.holdings.map(h => h.currentValue);
   const colors = globalAccountData.holdings.map(h => h.color);
 
@@ -679,8 +809,8 @@ function renderAllocationChart() {
           callbacks: {
             label: function(context) {
               const val = context.raw || 0;
-              const pct = ((val / globalAccountData.financials.currentAccountValue) * 100).toFixed(1);
-              return ` ${context.label}: NT$ ${val.toLocaleString()} (${pct}%)`;
+              const pct = ((val / globalAccountData.financials.currentAccountValue) * 100).toFixed(2);
+              return ` ${context.label.split(' (')[0]}: NT$ ${val.toLocaleString()} (${pct}%)`;
             }
           }
         }
@@ -690,7 +820,7 @@ function renderAllocationChart() {
   });
 }
 
-// 圖表 2：各標的現值與損益長條圖 (Bar Chart)
+// 圖表 2：各標的淨投資成本 vs 目前現值長條圖 (Bar Chart)
 function renderPerformanceChart() {
   const ctx = document.getElementById("performanceChart");
   if (!ctx) return;
@@ -707,7 +837,7 @@ function renderPerformanceChart() {
       labels: labels,
       datasets: [
         {
-          label: '申購成本 (NT$)',
+          label: '淨投資成本 (NT$)',
           data: costs,
           backgroundColor: '#94a3b8',
           borderRadius: 6,
@@ -717,7 +847,7 @@ function renderPerformanceChart() {
         {
           label: '目前帳戶現值 (NT$)',
           data: currentValues,
-          backgroundColor: '#2563eb',
+          backgroundColor: '#ea580c',
           borderRadius: 6,
           barPercentage: 0.6,
           categoryPercentage: 0.7
